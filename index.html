@@ -1,53 +1,208 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Taller de aplicaciones en internet Practica 1</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica 1 - Git y GitHub  Elionai</title>
 
-    <style>
-        body { margin: 0; font-family: Arial, Helvetica, sans-serif; background-color: #f4f6f8; color: #333; }
-        header { background-color: #2563eb; color: white; padding: 20px; text-align: center; }
-        nav { background-color: #1e40af; padding: 10px; text-align: center; }
-        nav a { color: white; margin: 0 10px; text-decoration: none; font-weight: bold; }
-        nav a:hover { text-decoration: underline; }
-        main { max-width: 900px; margin: 30px auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
-        footer { text-align: center; padding: 15px; background-color: #e5e7eb; margin-top: 40px; font-size: 14px; }
-        button { background-color: #2563eb; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; }
-        button:hover { background-color: #1d4ed8; }
-    </style>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111a2e;
+      --text:#e5e7eb;
+      --muted:#a7b0bf;
+      --accent:#22c55e;
+      --accent2:#16a34a;
+      --border:rgba(255,255,255,.10);
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(1000px 500px at 10% 10%, rgba(34,197,94,.18), transparent 60%),
+                  radial-gradient(900px 500px at 90% 0%, rgba(34,197,94,.10), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    header{
+      padding:28px 16px 18px;
+      text-align:center;
+      border-bottom:1px solid var(--border);
+    }
+    header h1{ margin:0 0 6px; font-size: 28px; }
+    header p{ margin:0; color:var(--muted); }
+
+    nav{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+      padding:12px 16px;
+      border-bottom:1px solid var(--border);
+      position: sticky;
+      top:0;
+      background: rgba(11,18,32,.85);
+      backdrop-filter: blur(8px);
+    }
+    nav a{
+      color:var(--text);
+      text-decoration:none;
+      padding:8px 12px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      font-weight:bold;
+    }
+    nav a:hover{
+      border-color: rgba(34,197,94,.6);
+      box-shadow: 0 0 0 3px rgba(34,197,94,.15);
+    }
+
+    main{
+      max-width: 980px;
+      margin: 22px auto;
+      padding: 0 16px 34px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(17,26,46,.95), rgba(17,26,46,.80));
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:16px;
+      box-shadow: 0 10px 20px rgba(0,0,0,.25);
+      margin-bottom:14px;
+    }
+    h2{ margin:0 0 8px; }
+    .muted{ margin:0; color:var(--muted); }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap:12px;
+      margin-top:12px;
+    }
+    .member{
+      border:1px dashed rgba(255,255,255,.18);
+      border-radius:14px;
+      padding:12px;
+      background: rgba(255,255,255,.03);
+    }
+    .role{
+      display:inline-block;
+      margin-top:8px;
+      font-size:12px;
+      padding:4px 10px;
+      border-radius:999px;
+      background: rgba(34,197,94,.15);
+      border:1px solid rgba(34,197,94,.35);
+      color:#d1fae5;
+      font-weight:bold;
+    }
+
+    .btn{
+      margin-top:10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color:#06210f;
+      border:none;
+      padding:10px 14px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:bold;
+    }
+    .btn:hover{
+      filter: brightness(1.05);
+      box-shadow: 0 0 0 4px rgba(34,197,94,.15);
+    }
+
+    footer{
+      text-align:center;
+      padding:16px;
+      color:var(--muted);
+      border-top:1px solid var(--border);
+      font-size:14px;
+    }
+    ul{ margin: 8px 0 0 18px; }
+    code{ background: rgba(255,255,255,.08); padding:2px 6px; border-radius:8px; }
+  </style>
 </head>
+
 <body>
 
-    <header>
-        <h1>Bienvenido a mi sitio web</h1>
-        <p>Diseño básico en HTML y CSS</p>
-    </header>
+  <header>
+    <h1>Git y GitHub — Práctica 1</h1>
+    <p>Versión en rama <strong>elionai</strong> | Grupo 6</p>
+  </header>
 
-    <nav>
-        <a href="#">Inicio</a>
-        <a href="#">Servicios</a>
-        <a href="#">Contacto</a>
-    </nav>
+  <nav>
+    <a href="#proyecto">Proyecto</a>
+    <a href="#equipo">Equipo</a>
+    <a href="#aporte">Aporte Elionai</a>
+  </nav>
 
-    <main>
-        <h2>Contenido principal</h2>
-        <p>Este es mi primer repositorio</p>
+  <main>
+    <section id="proyecto" class="card">
+      <h2>Descripción</h2>
+      <p class="muted">
+        Este repositorio se usa para practicar un flujo de trabajo colaborativo:
+        <strong>clonar</strong>, crear <strong>ramas</strong>, hacer <strong>commits</strong>,
+        <strong>push</strong> y luego <strong>merge</strong> en GitHub.
+      </p>
+      <p class="muted" style="margin-top:10px">
+        Archivo principal: <code>index.html</code>
+      </p>
+      <button class="btn" onclick="alert('✅ Página OK (rama: elionai)')">Probar</button>
+    </section>
 
-        <h3>Integrantes</h3>
+    <section id="equipo" class="card">
+      <h2>Integrantes (Grupo 6)</h2>
+      <p class="muted">Nombres y roles del equipo.</p>
+
+      <div class="grid">
+        <div class="member">
+          <strong>Ángel Gabriel Mamani Sullcani</strong><br>
+          <span class="role">Colaborador</span>
+        </div>
+
+        <div class="member">
+          <strong>Jesús Roger Murillo Garnica</strong><br>
+          <span class="role">Líder</span>
+        </div>
+
+        <div class="member">
+          <strong>Elionai Paredes Rojas</strong><br>
+          <span class="role">Colaborador</span>
+        </div>
+
+        <div class="member">
+          <strong>Madelen Vargas Gutiérrez</strong><br>
+          <span class="role">Colaboradora</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="aporte" class="card">
+      <h2>Aporte individual</h2>
+      <p class="muted">
+        En esta rama agregué una sección personal y ajusté el diseño con un tema oscuro/verde
+        para diferenciar mi contribución del resto.
+      </p>
+
+      <div class="member" style="margin-top:12px;">
+        <h3 style="margin:0 0 6px;">Sección de Elionai Paredes Rojas</h3>
+        <p class="muted" style="margin:0;">
+          Me interesa el desarrollo web y aprender a trabajar en equipo con Git/GitHub usando ramas y PRs.
+        </p>
         <ul>
-            <li>Colaborador 1: </li>
-            <li>Colaborador 2: </li>
-            <li>Colaborador 3: </li>
-            <li>Líder: Jesus Roger Murillo Garnica</li>
+          <li>Hobby: aprender cosas nuevas y mejorar mis habilidades</li>
+          <li>Meta: dominar Git para proyectos grupales</li>
+          <li>Dato: este cambio está hecho en la rama <strong>elionai</strong></li>
         </ul>
+      </div>
+    </section>
+  </main>
 
-        <button>Acción</button>
-    </main>
-
-    <footer>
-        © 2026 - Taller de Apps Internet- Ing. Ximena Añaguaya
-    </footer>
+  <footer>
+    © 2026 — Taller de Apps Internet | Ing. Ximena Añaguaya
+  </footer>
 
 </body>
 </html>
